@@ -1260,7 +1260,8 @@ public abstract class RaceTrait {
             }
 
             public String getDescription() {
-                return "A pelt can defeat cold, light absorbing skin, the heat, and lead based skin, radiation. Your species has evolved to contain a natural resistance, pick a damage type, and gain resistance to it, or neutralise a weakness.";
+                return "A pelt can defeat cold, light absorbing skin, the heat, and pockmarked skin, affection." +
+                        " Your species has evolved to contain a natural resistance, pick a damage type, and gain resistance to it, or neutralise a weakness.";
             }
         }
 
@@ -1590,7 +1591,9 @@ public abstract class RaceTrait {
             }
 
             public String getDescription() {
-                return "Your body language is eerily simple and yet totally communicative. Gain +1 Wisdom";
+                return "Some Species started by measuring down to the micrometer, yours took the same rigour to the exact point 'Coy giggling' became" +
+                        "the process that would eventually produce you." +
+                        " Gain +1 Wisdom.";
 
             }
         }
@@ -1602,7 +1605,7 @@ public abstract class RaceTrait {
             }
 
             public String getDescription() {
-                return "Skin is overated, ever see it stop a knife? Course you haven't, your scaled body adds +1 to your armour rolls.";
+                return "Skin is overrated, ever see it stop a knife? Course you haven't, your scaled body adds +1 to your armour rolls.";
 
             }
         }
@@ -1829,7 +1832,7 @@ public abstract class RaceTrait {
                                 "Nobody even knows if you're real." +
                                 "Players cannot take this Racial Trait." +
                                 "But who knows if they are out there. and if they are, who they are pretending to be." +
-                                "Maybe you were? If you have, you have forgotten, perhaps one morning, That Thing took you, and now pilots a Ship of Thesus Burned";
+                                "Maybe you were? If you are, you have forgotten, perhaps one morning, That Thing took you, and now pilots a Ship of Thesus Burned";
 
                     }
                 }
