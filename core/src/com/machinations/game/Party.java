@@ -6,6 +6,7 @@ import java.util.List;
 public class Party {
     private static final int MAX_PARTY_SIZE = 4;
     private List<PlayerCharacter> members;
+    private int money = 0;
 
     PlayerCharacter best = null;
     int highestValue = -1;
@@ -84,6 +85,31 @@ public class Party {
             System.out.println(best.getName() + " failed the attempt.");
         }
         return result;
+    }
+
+    ///Money stuff
+
+    public int getMoney() {
+        return money;
+    }
+
+    public void addMoney(int amount) {
+        if (amount > 0) {
+            money = Math.addExact(money, amount);
+        }
+    }
+
+    public boolean canAfford(int amount) {
+        return amount >= 0 && money >= amount;
+    }
+
+    public boolean spendMoney(int amount) {
+        if (!canAfford(amount)) {
+            return false;
+        }
+
+        money -= amount;
+        return true;
     }
 
 

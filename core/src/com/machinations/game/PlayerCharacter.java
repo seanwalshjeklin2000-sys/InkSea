@@ -8,7 +8,7 @@ import com.machinations.game.tags.WeaponDefinition;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
-
+import com.machinations.game.Items.*;
 public class PlayerCharacter {
 
     // ---------- Static / shared ----------
@@ -20,6 +20,12 @@ public class PlayerCharacter {
         }
         return defaultPortrait;
     }
+
+    private static final ItemRegistry itemRegistry =
+            new ItemRegistry();
+
+    private static final ItemEffectRegistry effectRegistry =
+            new ItemEffectRegistry();
 
     private static int halfRoundUp(int value) {
         return (value + 1) / 2;
@@ -81,10 +87,26 @@ public class PlayerCharacter {
     private int speed;
     private int swimspeed;
 
+    // ---------- Inventory ----------
+    private static final int DEFAULT_INVENTORY_CAPACITY = 30;
+
+    private final Inventory inventory;
+
+
+
     // ---------- Equipment slots ----------
     private WeaponDefinition equippedCloseWeapon;
     private WeaponDefinition equippedRangedWeapon;
     private ArmorDefinition equippedArmor;
+
+    // ---------- Accessories ----------
+    private static final int MAX_ACCESSORIES = 3;
+
+    private final ItemStack[] equippedAccessories =
+            new ItemStack[MAX_ACCESSORIES];
+
+    // ---------- Forcefield ----------
+    private ItemStack equippedForcefield;
 
     // ---------- Active armour state ----------
     private String armorType;
@@ -192,6 +214,11 @@ public class PlayerCharacter {
         this.species = species;
         this.classType = classType;
         this.classLevelProgression = classLevelProgression;
+        this.inventory = new Inventory(
+                itemRegistry,
+                effectRegistry,
+                DEFAULT_INVENTORY_CAPACITY
+        );
 
         this.level = 1;
         this.experiencePoints = 0;
@@ -707,6 +734,8 @@ public class PlayerCharacter {
         recalculateCoreDerivedStats();
     }
 
+
+
     // -------------------------------------------------------------------------
     // Legacy armour support
     // -------------------------------------------------------------------------
@@ -812,6 +841,10 @@ public class PlayerCharacter {
     public void setStrScore(int strScore) {
         this.strScore = strScore;
         recalculateCoreDerivedStats();
+    }
+
+    public Inventory getInventory() {
+        return inventory;
     }
 
     public int getDexScore() {

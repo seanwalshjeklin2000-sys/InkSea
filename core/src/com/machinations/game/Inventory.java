@@ -1,5 +1,8 @@
 package com.machinations.game;
 
+import com.machinations.game.Items.*;
+
+
 public class Inventory {
     private final ItemRegistry itemRegistry;
     private final ItemEffectRegistry effectRegistry;
@@ -72,7 +75,7 @@ public class Inventory {
         }
 
         // Normal "use" effect
-        boolean success = effectRegistry.apply(def.onUseEffect, pc, log);
+        boolean success = effectRegistry.applyAll(def.onUseEffects, pc, log);
         if (success && def.consumable) {
             stack.quantity -= 1;
             if (stack.quantity <= 0) slots[slotIndex] = null;
